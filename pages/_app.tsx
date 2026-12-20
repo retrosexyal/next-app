@@ -19,7 +19,7 @@ const roboto = Roboto({
 
 export default function App({ Component, pageProps }: AppProps) {
   const router = useRouter();
-  const isWeddingDancePage = router.pathname === "/svadebnyy-tanec";
+  const isStandalone = router.pathname === "/svadebnyy-tanec" || router.pathname === "/concert";
 
   const canonicalUrl =
     "https://www.limistudio.by" +
@@ -56,7 +56,7 @@ export default function App({ Component, pageProps }: AppProps) {
   return (
     <Provider store={store}>
       <Head>
-        {!isWeddingDancePage && (
+        {!isStandalone && (
           <>
             <title>
               Школа-студия ЛиМи | Обучение хореографии и гимнастике | Могилёв
@@ -155,9 +155,9 @@ export default function App({ Component, pageProps }: AppProps) {
         <meta name="theme-color" content="#ffffff" />
       </Head>
       <main className={`${roboto.className} main`}>
-        {!isWeddingDancePage && <Header />}
+        {!isStandalone && <Header />}
         <Component {...pageProps} />
-        {!isWeddingDancePage && <Footer />}
+        {!isStandalone && <Footer />}
       </main>
     </Provider>
   );

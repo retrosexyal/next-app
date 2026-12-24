@@ -1,0 +1,162 @@
+.backdrop.backdrop {
+  background: #05171fcc;
+  backdrop-filter: blur(6px);
+}
+
+.paper.paper {
+  width: min(840px, 94vw);
+  max-width: none;
+  max-height: 94dvh;
+  margin: 0;
+  color: #fff4d8;
+  border: 1px solid #e8ba72;
+  border-radius: 26px;
+  background: #093337;
+  box-shadow: 0 25px 90px #001318aa;
+}
+
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 46% 54%;
+  background: radial-gradient(ellipse at 70% 40%, #185951, #05292f 70%);
+  overflow: hidden;
+  flex: none;
+}
+
+.art { position: relative; }
+.art img { object-fit: cover; }
+.art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 85%, #05292f70);
+}
+
+.copy {
+  position: relative;
+  text-align: center;
+  padding: 64px 32px 28px;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #ffd788;
+  font-size: 12px;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.label::before, .label::after {
+  content: "";
+  width: 34px;
+  height: 1px;
+  background: #efbf6f;
+}
+
+.copy h2, .copy em {
+  font: normal clamp(46px, 7vw, 65px)/.98 Georgia, serif;
+  letter-spacing: -.05em;
+}
+
+.copy h2 { margin: 22px 0; }
+.copy em { display: block; font-style: italic; color: #ffd788; }
+.copy p {
+  max-width: 330px;
+  margin: 0 auto 26px;
+  text-wrap: balance;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.link, .choice, .close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  gap: 10px;
+}
+
+.link {
+  margin: auto;
+  max-width: 275px;
+  padding: 17px 12px;
+  border-radius: 30px;
+  background: linear-gradient(120deg, #ffe6a5, #ffbe5c);
+  color: #103433;
+  font-size: 18px;
+  font-weight: 700;
+  box-shadow: 0 5px 25px #ffc06035;
+}
+
+.link:hover { filter: brightness(1.09); }
+.choice {
+  margin: 12px auto 0;
+  min-height: 44px;
+  width: fit-content;
+  font-size: 14px;
+  color: #e4efea;
+}
+.choice input { width: 18px; height: 18px; accent-color: #ffcd73; cursor: pointer; }
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  background: #072328ac;
+  border: 1px solid #fff4d870;
+  border-radius: 50%;
+  color: inherit;
+}
+.close:hover { background: #135c57; }
+.card :focus-visible { outline: 3px solid white; outline-offset: 3px; }
+.stars { pointer-events: none; }
+.stars i {
+  position: absolute;
+  color: #ffdf97;
+  font: 22px Georgia, serif;
+  text-shadow: 0 0 12px #ffae36;
+}
+.stars i:nth-child(1) { left: 9%; top: 9%; }
+.stars i:nth-child(2) { right: 11%; top: 38%; animation-delay: -.8s; }
+.stars i:nth-child(3) { left: 14%; bottom: 13%; animation-delay: -1s; font-size: 14px; }
+.stars i:nth-child(4) { left: 6%; top: 44%; animation-delay: -1.5s; }
+.stars i:nth-child(5) { right: 7%; bottom: 10%; animation-delay: -.5s; }
+
+@media (max-width: 700px) {
+  .paper.paper { width: min(420px, 92vw); }
+  .card { grid-template-columns: 1fr; }
+  .art { height: clamp(150px, 32svh, 290px); }
+  .art img { object-position: center 60%; }
+  .art::after { background: linear-gradient(transparent 78%, #05292f); }
+  .copy { padding: 18px 18px 10px; background: linear-gradient(#05292f, transparent 40%); }
+  .copy h2, .copy em { font-size: clamp(37px, 11vw, 48px); }
+  .copy h2 { margin: 14px 0; }
+  .copy p { font-size: 15px; margin-bottom: 18px; }
+  .choice { margin-top: 6px; }
+  .stars i:nth-child(2) { right: 7%; top: 29%; }
+  .stars i:nth-child(4) { left: 7%; top: 29%; }
+  .stars i:nth-child(3), .stars i:nth-child(5) { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .paper { animation: arrive .6s cubic-bezier(.2,.85,.25,1.15); }
+  .stars i { animation: sparkle 2.2s ease-in-out infinite alternate; }
+  .link svg { transition: transform .25s; }
+  .link:hover svg { transform: translateX(5px); }
+}
+
+@keyframes arrive {
+  from { transform: translateY(36px) scale(.88); }
+  to { transform: translateY(0) scale(1); }
+}
+
+@keyframes sparkle {
+  from { opacity: .35; transform: scale(.65) rotate(-18deg); }
+  to { opacity: 1; transform: scale(1.1) rotate(18deg); }
+}

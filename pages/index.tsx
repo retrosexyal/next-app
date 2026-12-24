@@ -1,5 +1,4 @@
 import Main from "@/components/main";
-import ConcertInvitation from "@/components/ConcertInvitation";
 import { About } from "@/container/about";
 import { Ways } from "@/container/ways";
 import { Photo } from "@/container/photo";
@@ -15,7 +14,6 @@ export default function Home() {
     <>
       <main className="main">
         <Main />
-        <ConcertInvitation />
         <About />
         <Ways />
         <StretchingPreview />
